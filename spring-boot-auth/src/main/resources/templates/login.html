@@ -1,0 +1,61 @@
+<!--
+  login.html — 登录页模板（Thymeleaf）
+
+  对应论文：代码清单 4-10（第 4.3.7 节）
+
+  Thymeleaf 语法说明（论文第 4.3.7 节）：
+    — th:action="@{/login}"：动态生成 URL，自动添加上下文路径
+    — th:if="${error}"：条件渲染，仅当 error 属性存在时才输出该元素
+    — th:text="${error}"：文本替换，将 span 内容替换为 error 变量的值
+    — xmlns:th：Thymeleaf 命名空间，使 HTML 在浏览器中可独立预览
+
+  对比：
+    — C/CGI：HTML 字符串嵌入 C 代码中，通过 printf 输出
+    — Java SE：HTML 字符串用 Java 拼接，难以维护
+    — Spring Boot：独立的 .html 模板文件，th:* 属性在服务端解析后替换为动态值
+    — Flask：Jinja2 模板，语法相似（{{ variable }} / {% if %} ）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="card">
+        <h1>🔑 用户登录</h1>
+
+        <!-- 错误消息：仅当 error 不为空时渲染 -->
+        <div th:if="${error}" class="error">
+            <p th:text="${error}">用户名或密码错误</p>
+        </div>
+
+        <!-- 注册成功提示 -->
+        <div th:if="${param.registered}" class="success">
+            <p>注册成功！请使用新账号登录。</p>
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username"
+                       required placeholder="请输入用户名">
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password"
+                       required placeholder="请输入密码">
+            </div>
+
+            <button type="submit" class="btn">登 录</button>
+        </form>
+
+        <p class="footer">
+            还没有账号？<a th:href="@{/register}">去注册</a>
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# requirements.txt — Python 依赖清单
+#
+# 对应论文：第 4.4.1 节 开发环境与依赖配置
+# Python 3.12.7 + 虚拟环境 (python -m venv venv)
+#
+# 安装命令：pip install -r requirements.txt
+#
+# 对比（论文第 4.4.1 节）：
+#   Spring Boot：通过 start.spring.io 勾选 5 个 Starter → Maven 自动解析传递依赖
+#   Flask：手动 pip install 4 个包 → pip freeze > requirements.txt
+#   "轻量"的另一面是"需要手动管理"：Flask 不会像 Spring Boot 那样
+#   自动引入 Jackson、HikariCP 等 30+ 个传递依赖，开发者需要自己决定
+#   需要什么扩展、何时添加。
+
+flask==3.1.0
+flask-sqlalchemy==3.1.1
+flask-bcrypt==1.0.1
+flask-login==0.6.3

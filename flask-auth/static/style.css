@@ -1,0 +1,93 @@
+/*
+ * style.css — Flask 版本统一样式表
+ *
+ * 对应论文：第 4.4.2 节
+ *
+ * 与 Spring Boot 版本的 CSS 保持一致，确保视觉效果统一，
+ * 排除前端样式差异对对比结果的影响。
+ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 420px;
+}
+
+.card h1 { text-align: center; color: #333; margin-bottom: 1.5rem; font-size: 1.5rem; }
+
+.container {
+    background: #fff;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 500px;
+}
+
+.container h1 { color: #333; margin-bottom: 1rem; font-size: 1.8rem; }
+.container p { color: #666; margin-bottom: 2rem; line-height: 1.6; }
+
+.error { background: #ffeaea; color: #e74c3c; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; text-align: center; font-size: 0.9rem; }
+.success { background: #eaffea; color: #27ae60; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; text-align: center; font-size: 0.9rem; }
+.welcome { color: #27ae60; font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; color: #555; margin-bottom: 0.3rem; font-size: 0.9rem; }
+.form-group input { width: 100%; padding: 0.7rem; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; transition: border-color 0.2s; }
+.form-group input:focus { outline: none; border-color: #667eea; }
+.hint { font-size: 0.75rem; color: #999; margin-top: 0.15rem; }
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: #667eea;
+    color: #fff;
+}
+.btn:hover { background: #5a6fd6; }
+
+.btn-primary { background: #667eea; color: #fff; }
+.btn-primary:hover { background: #5a6fd6; }
+.btn-outline { background: transparent; color: #667eea; border: 2px solid #667eea; }
+.btn-outline:hover { background: #667eea; color: #fff; }
+.btn-logout { background: #e74c3c; color: #fff; margin-bottom: 0.75rem; }
+.btn-logout:hover { background: #c0392b; }
+.btn-home { background: transparent; color: #667eea; border: 2px solid #667eea; display: block; }
+.btn-home:hover { background: #667eea; color: #fff; }
+
+.nav { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.nav .btn { width: auto; padding: 0.75rem 2rem; }
+
+.footer { text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem; }
+.footer a { color: #667eea; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+.profile-card { max-width: 450px; }
+.avatar { width: 80px; height: 80px; background: #667eea; border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: #fff; }
+.info { margin-bottom: 1.5rem; }
+.info-item { display: flex; padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+.info-item:last-child { border-bottom: none; }
+.info-label { color: #999; width: 80px; flex-shrink: 0; font-size: 0.9rem; }
+.info-value { color: #333; font-weight: 500; }

@@ -1,0 +1,87 @@
+<!--
+  register.html — 注册页模板（Thymeleaf）
+
+  对应论文：第 4.3.7 节 + 第 3.1.1 节
+-->
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户注册</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script>
+        /* 前端实时密码强度检测（论文第 3.1.1 节规定） */
+        function checkStrength(pw) {
+            var el = document.getElementById('pw-strength');
+            var hasLetter = /[a-zA-Z]/.test(pw);
+            var hasDigit = /[0-9]/.test(pw);
+            if (hasLetter && hasDigit && pw.length >= 8) {
+                el.innerHTML = '强'; el.style.color = '#27ae60';
+            } else if (hasLetter && hasDigit) {
+                el.innerHTML = '中'; el.style.color = '#f39c12';
+            } else {
+                el.innerHTML = '弱'; el.style.color = '#e74c3c';
+            }
+        }
+        function checkMatch() {
+            var pw = document.getElementById('password').value;
+            var cf = document.getElementById('confirm_password').value;
+            var el = document.getElementById('match-hint');
+            if (cf.length === 0) { el.innerHTML = ''; }
+            else if (pw === cf) { el.innerHTML = '✓ 密码一致'; el.style.color = '#27ae60'; }
+            else { el.innerHTML = '✗ 密码不一致'; el.style.color = '#e74c3c'; }
+        }
+    </script>
+</head>
+<body>
+    <div class="card">
+        <h1>📝 用户注册</h1>
+
+        <div th:if="${error}" class="error">
+            <p th:text="${error}">错误信息</p>
+        </div>
+
+        <form th:action="@{/register}" method="post">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username"
+                       required minlength="4" maxlength="20"
+                       pattern="[a-zA-Z0-9_]{4,20}"
+                       placeholder="4-20位字母、数字或下划线">
+                <p class="hint">支持英文字母、数字、下划线</p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password"
+                       required minlength="6" maxlength="20"
+                       placeholder="6-20位，需含字母和数字"
+                       onkeyup="checkStrength(this.value)">
+                <p class="hint">密码强度：<span id="pw-strength"></span>（至少包含一个字母和一个数字）</p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">确认密码</label>
+                <input type="password" id="confirm_password" name="confirmPassword"
+                       required minlength="6" maxlength="20"
+                       placeholder="请再次输入密码"
+                       onkeyup="checkMatch()">
+                <p class="hint" id="match-hint"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="email">邮箱（选填）</label>
+                <input type="email" id="email" name="email"
+                       placeholder="example@mail.com">
+            </div>
+
+            <button type="submit" class="btn">注 册</button>
+        </form>
+
+        <p class="footer">
+            已有账号？<a th:href="@{/login}">去登录</a>
+        </p>
+    </div>
+</body>
+</html>

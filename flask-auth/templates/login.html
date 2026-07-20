@@ -1,0 +1,45 @@
+<!--
+  login.html — 登录页（Jinja2）
+
+  对应论文：第 4.4.2 节
+
+  Jinja2 语法要点：
+    — {{ variable }}：输出变量值
+    — {% if %}...{% endif %}：条件渲染
+    — url_for('auth.login')：根据 Blueprint.函数名生成 URL（避免硬编码路径）
+-->
+{% extends "base.html" %}
+{% block title %}用户登录{% endblock %}
+{% block content %}
+<div class="card">
+    <h1>🔑 用户登录</h1>
+
+    {% if error %}
+        <div class="error"><p>{{ error }}</p></div>
+    {% endif %}
+
+    {% if request.args.get('registered') %}
+        <div class="success"><p>注册成功！请使用新账号登录。</p></div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('auth.login') }}">
+        <div class="form-group">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username"
+                   required placeholder="请输入用户名">
+        </div>
+
+        <div class="form-group">
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password"
+                   required placeholder="请输入密码">
+        </div>
+
+        <button type="submit" class="btn">登 录</button>
+    </form>
+
+    <p class="footer">
+        还没有账号？<a href="{{ url_for('auth.register') }}">去注册</a>
+    </p>
+</div>
+{% endblock %}

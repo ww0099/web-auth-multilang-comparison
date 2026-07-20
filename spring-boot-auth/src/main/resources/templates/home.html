@@ -1,0 +1,35 @@
+<!--
+  home.html — 首页模板（Thymeleaf）
+-->
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户认证系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 用户认证系统</h1>
+        <p>多语言视角下的 Web 应用实现与对比<br>—— 以用户认证模块为例</p>
+
+        <!-- 已登录状态 -->
+        <th:block th:if="${username}">
+            <p class="welcome" th:text="'欢迎回来，' + ${username} + '！'">欢迎回来！</p>
+            <div class="nav">
+                <a th:href="@{/profile}" class="btn btn-primary">个人中心</a>
+                <a th:href="@{/logout}" class="btn btn-outline">退出登录</a>
+            </div>
+        </th:block>
+
+        <!-- 未登录状态 -->
+        <th:block th:unless="${username}">
+            <div class="nav">
+                <a th:href="@{/login}" class="btn btn-primary">登录</a>
+                <a th:href="@{/register}" class="btn btn-outline">注册</a>
+            </div>
+        </th:block>
+    </div>
+</body>
+</html>

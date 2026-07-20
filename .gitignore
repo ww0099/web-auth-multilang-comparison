@@ -1,0 +1,64 @@
+# ===========================
+# 通用
+# ===========================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.bak
+
+# ===========================
+# VSCode / IDE
+# ===========================
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+
+# ===========================
+# C/CGI 版本
+# ===========================
+cgi-auth/cgi-bin/*.cgi
+cgi-auth/cgi-bin/*.exe
+cgi-auth/cgi-bin/*.o
+cgi-auth/users.csv
+
+# ===========================
+# Java SE 版本
+# ===========================
+java-socket-auth/*.class
+java-socket-auth/**/*.class
+java-socket-auth/out/
+
+# ===========================
+# Spring Boot 版本
+# ===========================
+spring-boot-auth/target/
+spring-boot-auth/*.jar
+spring-boot-auth/.mvn/
+spring-boot-auth/mvnw
+spring-boot-auth/mvnw.cmd
+
+# ===========================
+# Python Flask 版本
+# ===========================
+flask-auth/venv/
+flask-auth/__pycache__/
+flask-auth/**/__pycache__/
+flask-auth/instance/*.db
+flask-auth/.env
+
+# ===========================
+# 虚拟环境 / 依赖
+# ===========================
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/

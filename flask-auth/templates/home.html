@@ -1,0 +1,26 @@
+<!--
+  home.html — 首页（Jinja2）
+
+  对应论文：第 4.4.2 节
+-->
+{% extends "base.html" %}
+{% block title %}用户认证系统{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>🔐 用户认证系统</h1>
+    <p>多语言视角下的 Web 应用实现与对比<br>—— 以用户认证模块为例</p>
+
+    {% if username %}
+        <p class="welcome">欢迎回来，{{ username }}！</p>
+        <div class="nav">
+            <a href="{{ url_for('profile.profile_page') }}" class="btn btn-primary">个人中心</a>
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">退出登录</a>
+        </div>
+    {% else %}
+        <div class="nav">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary">登录</a>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-outline">注册</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
