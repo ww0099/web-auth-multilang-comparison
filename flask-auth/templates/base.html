@@ -4,14 +4,14 @@
   对应论文：第 4.4.2 节 Jinja2 模板
 
   Jinja2 的模板继承机制：
-    {% block name %}...{% endblock %} 定义可被子模板覆盖的"插槽"。
-    子模板通过 {% extends "base.html" %} 继承布局，
-    只需用 {% block content %} 填充内容区域。
+    block name...endblock 定义可被子模板覆盖的"插槽"。
+    子模板通过 extends "base.html" 继承布局，
+    只需用 block content 填充内容区域。
     这类似 Thymeleaf 的 th:fragment 或 Java 的模板方法模式。
 
   对比：
     — Thymeleaf (Spring Boot)：th:insert/th:replace 片段引用
-    — Jinja2 (Flask)：{% extends %} + {% block %} 继承
+    — Jinja2 (Flask)：extends + block 继承
     — 两者都是服务器端模板引擎，核心思想一致，语法不同
 -->
 <!DOCTYPE html>

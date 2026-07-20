@@ -25,11 +25,15 @@ import com.example.demo.dto.RegisterRequest;
 import com.example.demo.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+
+import java.util.Collections;
 
 @Controller
 public class AuthController {
@@ -95,6 +99,10 @@ public class AuthController {
             model.addAttribute("error", result.getMessage());
             return "login";  // 登录失败 → 返回登录页并显示错误
         }
+        // 设置 Spring Security SecurityContext，使 /profile 的 .authenticated() 检查通过
+        UsernamePasswordAuthenticationToken auth =
+            new UsernamePasswordAuthenticationToken(request.getUsername(), null, Collections.emptyList());
+        SecurityContextHolder.getContext().setAuthentication(auth);
         return "redirect:/profile";  // 登录成功 → 重定向到个人中心
     }
 
@@ -117,6 +125,7 @@ public class AuthController {
     @GetMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();  // 一行代码销毁 Session
+        SecurityContextHolder.clearContext();  // 同步清除 Spring Security 上下文
         return "redirect:/";
     }
 }
