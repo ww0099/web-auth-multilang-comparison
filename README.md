@@ -1,6 +1,6 @@
 # 多语言视角下的Web应用实现与对比 —— 以用户认证模块为例
 
-> 论文配套代码仓库：使用四种技术栈实现同一用户认证模块（注册/登录/个人中心），从开发效率、代码复杂度、架构设计、编程范式四个维度进行横向对比。
+> 项目配套代码仓库：使用四种技术栈实现同一用户认证模块（注册/登录/个人中心），从开发效率、代码复杂度、架构设计、编程范式四个维度进行横向对比。
 
 ## 项目概述
 
@@ -65,7 +65,7 @@ web-auth-multilang-comparison/
 
 ## 对比维度
 
-四个版本在统一功能基线（第3章）之上，从以下维度进行对比（第5章）：
+四个版本在统一功能基线之上，从以下维度进行对比：
 
 1. **开发效率**：代码行数（CLOC）、开发时间、依赖学习成本
 2. **代码复杂度**：核心功能代码并排对比、圈复杂度、类型系统差异
@@ -87,6 +87,6 @@ web-auth-multilang-comparison/
 
 本项目为学术研究配套代码，仅供学习参考。
 
-## 参考论文
+## 论文状态
 
-《多语言视角下的Web应用实现与对比——以用户认证模块为例》
+A corresponding English manuscript is under submission. The manuscript source and compiled files are kept private until editorial acceptance. The build tooling for the manuscript is under `manuscript/`.
